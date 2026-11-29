@@ -1,533 +1,637 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- PAGE EN RÉSERVE : non indexée et absente du menu tant que le réseau Présence n'est pas relancé.
-       Pour la lancer : retirer la balise robots noindex ci-dessous, décommenter le lien « Communauté »
-       dans assets/components/header.html et ajouter l'URL au sitemap.xml. -->
-  <title>La communauté Présence — Leaders sensibles et ambitieux | Laura Ballo</title>
-  <meta name="description" content="Présence : une communauté choisie de leaders sensibles et ambitieux. Ruches, rencontres en vrai, parcours de leadership, talk show et Présence AI.">
-  <meta name="robots" content="noindex, follow">
-  <link rel="canonical" href="https://lauraballo.com/communaute">
+<!-- PAGE EN RÉSERVE : version mise à jour de l'ancienne page « Réseau Présence Vibratoire »
+     (originale conservée dans _archives/communaute.html), alignée sur l'offre Présence actuelle.
+     Non indexée et absente du menu tant que le réseau n'est pas relancé.
+     Pour la lancer : retirer la balise robots noindex ci-dessous, décommenter le lien « Communauté »
+     dans assets/components/header.html et ajouter l'URL au sitemap.xml. -->
+<title>La communauté Présence — Prendre sa place | Laura Ballo</title>
+<meta name="description" content="La communauté des leaders sensibles et ambitieux : cercle choisi, ruches, rencontres en vrai, parcours de leadership, talk show et Présence AI. Tarif fondateur dès 30 €/mois." />
+<meta name="robots" content="noindex, follow" />
+<link rel="canonical" href="https://lauraballo.com/communaute" />
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="La communauté Présence | Laura Ballo">
-  <meta property="og:description" content="Un cercle choisi de leaders sensibles et ambitieux, pour prendre sa place sans se durcir.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://lauraballo.com/communaute">
-  <meta property="og:locale" content="fr_FR">
-  <meta property="og:site_name" content="Laura Ballo">
-  <meta property="og:image" content="https://lauraballo.com/assets/img/og-home.jpg">
+<!-- Open Graph -->
+<meta property="og:title" content="La communauté Présence | Laura Ballo" />
+<meta property="og:description" content="Un cercle choisi de leaders sensibles et ambitieux, pour prendre sa place sans se durcir." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://lauraballo.com/communaute" />
+<meta property="og:locale" content="fr_FR" />
+<meta property="og:site_name" content="Laura Ballo" />
+<meta property="og:image" content="https://lauraballo.com/assets/img/og-home.jpg" />
 
-  <!-- Favicons -->
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Parisienne&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<style>
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--brown-d);-webkit-font-smoothing:antialiased;background:var(--cream);}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease-out,transform .8s ease-out;}
+.reveal.in{opacity:1;transform:translateY(0);}
+.reveal-scale{opacity:0;transform:scale(.95);transition:opacity .8s ease-out,transform .8s ease-out;}
+.reveal-scale.in{opacity:1;transform:scale(1);}
+.reveal-left{opacity:0;transform:translateX(-30px);transition:opacity .8s ease-out,transform .8s ease-out;}
+.reveal-left.in{opacity:1;transform:translateX(0);}
+.reveal-right{opacity:0;transform:translateX(30px);transition:opacity .8s ease-out,transform .8s ease-out;}
+.reveal-right.in{opacity:1;transform:translateX(0);}
+.btn-primary{background:var(--terra);color:#fff;transition:all .25s ease;}
+.btn-primary:hover{background:var(--terra-d);box-shadow:0 10px 25px -10px rgba(183,45,43,.5);}
+.btn-outline{background:#fff;color:var(--brown-d);border:2px solid var(--terra);transition:all .25s ease;}
+.btn-outline:hover{border-color:var(--terra-d);}
+.btn-white{background:#fff;color:var(--terra);transition:transform .2s,box-shadow .2s;box-shadow:0 25px 50px -12px rgba(0,0,0,.25);}
+.btn-white:hover{transform:translateY(-2px) scale(1.03);}
+.gradient-text{background:linear-gradient(90deg,var(--rust),var(--taupe-warm),var(--terra));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.divider{width:64px;height:4px;background:linear-gradient(90deg,transparent,var(--terra),transparent);margin:0 auto 1.5rem;border-radius:2px;}
+.card-testi{border:2px solid rgba(183,45,43,.1);transition:all .3s ease;}
+.card-testi:hover{border-color:rgba(183,45,43,.3);box-shadow:0 20px 40px -15px rgba(0,0,0,.15);}
+.pill-check{background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border:2px solid rgba(255,255,255,.3);}
+.glass{background:rgba(255,255,255,.2);backdrop-filter:blur(18px);border:2px solid rgba(255,255,255,.4);}
+.parisienne{font-family:'Parisienne',cursive;}
+.title-abhaya{font-family:'Abhaya Libre',Georgia,serif;font-weight:500;letter-spacing:-0.005em;}
+.title-playfair{font-family:'Playfair Display',Georgia,serif;}
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+/* Blobs organiques qui flottent en arrière-plan */
+.blob{
+  position:absolute;
+  border-radius:63% 37% 54% 46% / 55% 48% 52% 45%;
+  pointer-events:none;
+  animation:blob-float 14s ease-in-out infinite;
+}
+@keyframes blob-float{
+  0%,100%{border-radius:63% 37% 54% 46% / 55% 48% 52% 45%;transform:translate(0,0) rotate(0)}
+  50%{border-radius:45% 55% 38% 62% / 48% 52% 48% 52%;transform:translate(15px,-10px) rotate(8deg)}
+}
 
-  <!-- CSS -->
-  <link rel="stylesheet" href="/assets/css/nav.css">
-  <link rel="stylesheet" href="/assets/css/footer.css">
-  <link rel="stylesheet" href="/assets/css/cookies.css">
-  <link rel="stylesheet" href="/assets/css/main.css">
+details summary::-webkit-details-marker{display:none;}
+details summary::marker{display:none;}
+details[open] .faq-icon{transform:rotate(45deg);}
+.faq-icon{transition:transform .25s ease;display:inline-block;}
 
-  <style>
-    :root {
-      --black: #1A1A1A;
-      --white: #FFFFFF;
-      --light-beige: #FBF4EE;
-      --warm-beige: #E8DDD6;
-      --warm-gray: #6B6560;
-      --text-dark: #2C2C2C;
-      --text-muted: #8A8A8A;
-      --accent: #C4A574;
-      --accent-light: #D4B894;
-      --accent-dark: #A68B5B;
-    }
-
-    .commu-hero {
-      background: var(--black);
-      color: var(--white);
-      padding: 140px 24px 90px;
-      text-align: center;
-    }
-    .commu-hero .eyebrow {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.8rem;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 24px;
-    }
-    .commu-hero h1 {
-      font-family: 'Playfair Display', serif;
-      font-weight: 400;
-      font-size: clamp(2.2rem, 5vw, 3.6rem);
-      line-height: 1.15;
-      max-width: 850px;
-      margin: 0 auto 24px;
-    }
-    .commu-hero p {
-      font-size: 1.15rem;
-      color: rgba(255,255,255,0.82);
-      max-width: 640px;
-      margin: 0 auto 40px;
-      line-height: 1.7;
-    }
-    .commu-cta {
-      display: inline-block;
-      background: var(--accent);
-      color: var(--black);
-      font-weight: 600;
-      font-size: 0.95rem;
-      padding: 16px 34px;
-      border-radius: 8px;
-      text-decoration: none;
-      transition: background 0.3s ease, transform 0.3s ease;
-    }
-    .commu-cta:hover { background: var(--accent-light); transform: translateY(-2px); }
-    .commu-cta.secondary {
-      background: transparent;
-      color: var(--white);
-      border: 1px solid rgba(255,255,255,0.35);
-      margin-left: 14px;
-    }
-    .commu-cta.secondary:hover { border-color: var(--accent); color: var(--accent); }
-
-    .commu-section { padding: 90px 24px; }
-    .commu-section.beige { background: var(--light-beige); }
-    .commu-inner { max-width: 1100px; margin: 0 auto; }
-    .commu-section .eyebrow {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.75rem;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--accent-dark);
-      margin-bottom: 16px;
-    }
-    .commu-section h2 {
-      font-family: 'Playfair Display', serif;
-      font-weight: 400;
-      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
-      color: var(--black);
-      margin-bottom: 20px;
-      max-width: 700px;
-    }
-    .commu-section .intro {
-      color: var(--warm-gray);
-      font-size: 1.05rem;
-      line-height: 1.7;
-      max-width: 680px;
-      margin-bottom: 50px;
-    }
-
-    .commu-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 24px;
-    }
-    .commu-card {
-      background: var(--white);
-      border: 1px solid var(--warm-beige);
-      border-radius: 14px;
-      padding: 32px 28px;
-    }
-    .commu-card h3 {
-      font-family: 'Playfair Display', serif;
-      font-weight: 400;
-      font-size: 1.3rem;
-      color: var(--black);
-      margin-bottom: 12px;
-    }
-    .commu-card p {
-      font-size: 0.95rem;
-      color: var(--warm-gray);
-      line-height: 1.65;
-      margin: 0;
-    }
-    .commu-card .dot {
-      width: 10px; height: 10px;
-      background: var(--accent);
-      border-radius: 50%;
-      margin-bottom: 18px;
-    }
-
-    .commu-espace {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 50px;
-      align-items: center;
-    }
-    .commu-espace ul { list-style: none; padding: 0; margin: 0; }
-    .commu-espace li {
-      padding: 12px 0 12px 30px;
-      position: relative;
-      color: var(--text-dark);
-      font-size: 1rem;
-      border-bottom: 1px solid var(--warm-beige);
-    }
-    .commu-espace li::before {
-      content: "";
-      position: absolute;
-      left: 0; top: 20px;
-      width: 8px; height: 8px;
-      background: var(--accent);
-      border-radius: 50%;
-    }
-    .commu-espace .note {
-      background: var(--white);
-      border-left: 3px solid var(--accent);
-      padding: 24px 28px;
-      border-radius: 0 12px 12px 0;
-      color: var(--warm-gray);
-      font-size: 0.95rem;
-      line-height: 1.65;
-    }
-    .commu-espace .note strong { color: var(--black); }
-
-    .commu-final {
-      background: var(--black);
-      color: var(--white);
-      text-align: center;
-      padding: 90px 24px;
-    }
-    .commu-final h2 {
-      font-family: 'Playfair Display', serif;
-      font-weight: 400;
-      font-size: clamp(1.8rem, 3.5vw, 2.4rem);
-      margin-bottom: 18px;
-    }
-    .commu-final p {
-      color: rgba(255,255,255,0.8);
-      max-width: 560px;
-      margin: 0 auto 36px;
-      line-height: 1.7;
-    }
-
-    @media (max-width: 820px) {
-      .commu-espace { grid-template-columns: 1fr; }
-      .commu-cta.secondary { margin-left: 0; margin-top: 12px; }
-    }
-  </style>
+/* Paliers tarif fondateur */
+.palier{border:1.5px solid rgba(183,45,43,.18);border-radius:14px;padding:18px 12px;text-align:center;background:#fff;}
+.palier .prix{font-family:'Abhaya Libre',Georgia,serif;font-size:1.5rem;font-weight:600;color:var(--brown-d);}
+.palier .places{font-size:.8125rem;color:var(--brown-m);margin-top:4px;}
+.palier .statut{display:inline-block;margin-top:8px;font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:20px;background:var(--cream);color:var(--brown-m);}
+.palier.ouvert{border:2.5px solid var(--terra);box-shadow:0 18px 40px -18px rgba(183,45,43,.35);}
+.palier.ouvert .prix{color:var(--terra);}
+.palier.ouvert .statut{background:var(--terra);color:#fff;}
+</style>
 </head>
 <body>
 
-  <!-- include:header -->
-<!-- ============================================
-     HEADER / NAVIGATION
-     Fichier : assets/components/header.html
-     ============================================ -->
+<!-- HERO -->
+<section class="relative overflow-hidden py-20" style="background:#F3ECE8;">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="grid lg:grid-cols-[1.1fr_0.9fr] gap-12 items-center">
 
-<!-- NAVIGATION -->
-<nav class="nav" id="nav">
-  <div class="nav-progress" id="navProgress"></div>
-  <a href="/" class="nav-logo">
-    <img src="/assets/img/Laura-Ballo-black-low-res.png" alt="Laura Ballo - Coaching Leadership Premium">
-  </a>
-  <div class="nav-links">
-    <a href="/">Accueil</a>
-    <!-- <a href="/communaute">Communauté</a> -->
-    <div class="nav-dropdown">
-      <a href="#">Accompagnements</a>
-      <div class="nav-dropdown-menu">
-        <a href="/coaching-de-dirigeants">Coaching dirigeants</a>
-        <a href="/accompagnements/presence-oratoire-signature">Coaching prise de parole</a>
-        <!-- Masqué du menu le 26/10/2026 (page toujours en ligne) : <a href="/accompagnements/presence-pour-soi">Coaching affirmation</a> -->
-        <!-- Masqué du menu le 26/10/2026 (page toujours en ligne) : <a href="/accompagnements/leader-changement-ia">Leader de transformation IA</a> -->
+      <!-- Colonne gauche : texte -->
+      <div class="reveal">
+        <div class="flex mb-6">
+          <img src="/assets/img/Laura-Ballo-black-low-res.webp" alt="Logo Laura Ballo" width="220" height="220" />
+        </div>
+        <h1 class="title-abhaya mb-6" style="color:var(--brown-d);font-size:clamp(2.25rem,4.5vw,3.5rem);line-height:1.2;">
+          Prends ta place.<br/>
+          Affirme ton autorité.<br/>
+          Incarne une présence et une parole <span style="color:var(--terra);">signature.</span>
+        </h1>
+        <p class="mb-8 max-w-xl" style="color:var(--brown-m);font-size:1.125rem;line-height:1.75;font-weight:400;">
+          La communauté des leaders sensibles et ambitieux qui veulent prendre leur place, oser se montrer, prendre la parole et devenir précurseur·se.
+        </p>
+        <div class="flex flex-wrap gap-4 mb-8">
+          <a href="#formules" class="btn-primary px-8 py-4 rounded-full inline-block" style="font-size:1rem;font-weight:600;">Tarif fondateur : dès 30 €/mois</a>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-3" style="color:var(--brown-m);font-size:.875rem;">
+          <div class="flex items-center gap-2"><span style="color:var(--terra);font-size:1.25rem;">✓</span> 14 jours d'essai</div>
+          <div class="flex items-center gap-2"><span style="color:var(--terra);font-size:1.25rem;">✓</span> Entrée après un appel de 15 min</div>
+          <div class="flex items-center gap-2"><span style="color:var(--terra);font-size:1.25rem;">✓</span> Un cercle choisi et bienveillant</div>
+        </div>
       </div>
-    </div>
-    <!-- Quiz retiré du menu (14/10/2026) : proposé en fin des articles sur l'hypersensibilité
-    <div class="nav-dropdown">
-      <a href="#">Quiz</a>
-      <div class="nav-dropdown-menu">
-        <a href="/quizz/hypersensibilite">Hypersensibilité</a>
+
+      <!-- Colonne droite : image -->
+      <div class="relative reveal-scale">
+        <div class="photo-wrap overflow-hidden shadow-2xl" style="aspect-ratio:4/5;">
+          <img src="assets/img/laura-portrait.webp" alt="Laura Ballo" class="w-full h-full object-cover"/>
+        </div>
+        <div class="absolute -bottom-5 -left-5 bg-white p-4 rounded-2xl shadow-xl hidden md:block" style="z-index:2;">
+          <p style="color:var(--terra);font-size:.875rem;font-weight:700;letter-spacing:.05em;margin:0;">+ de 2 500 personnes accompagnées</p>
+        </div>
       </div>
+
     </div>
-    -->
-    <a href="/formations">Trans-formations</a>
-    <a href="/conferences-inspirantes">Conférences</a>
-    <a href="/blog">Blog</a>
-    <div class="nav-dropdown">
-      <a href="#">À propos</a>
-      <div class="nav-dropdown-menu">
-        <a href="/#process">Méthodologie</a>
-        <a href="/#temoignages">Témoignages</a>
-        <a href="/#faq">FAQ</a>
-        <a href="/mon-histoire">Qui suis-je</a>
-      </div>
-    </div>
-    <a href="/#contact" class="btn btn-secondary">Réserver un appel <span class="btn-arrow">→</span></a>
   </div>
-  <button class="nav-burger" id="navBurger" onclick="toggleMobileMenu()" aria-label="Menu">
-    <span></span>
-    <span></span>
-    <span></span>
-  </button>
-</nav>
+</section>
 
-<!-- MOBILE MENU -->
-<div class="nav-mobile" id="navMobile">
-  <a href="/" onclick="closeMobileMenu()">Accueil</a>
-  <details class="nav-mobile-dropdown">
-    <summary>Accompagnements</summary>
-    <div class="nav-mobile-dropdown__items">
-      <a href="/coaching-de-dirigeants" onclick="closeMobileMenu()">Coaching dirigeants</a>
-      <a href="/accompagnements/presence-oratoire-signature" onclick="closeMobileMenu()">Coaching prise de parole</a>
-      <!-- Masqué du menu le 26/10/2026 : <a href="/accompagnements/presence-pour-soi" onclick="closeMobileMenu()">Coaching affirmation</a> -->
-      <!-- Masqué du menu le 26/10/2026 : <a href="/accompagnements/leader-changement-ia" onclick="closeMobileMenu()">Leader de transformation IA</a> -->
-    </div>
-  </details>
-  <!-- Quiz retiré du menu (14/10/2026)
-  <details class="nav-mobile-dropdown">
-    <summary>Quiz</summary>
-    <div class="nav-mobile-dropdown__items">
-      <a href="/quizz/hypersensibilite" onclick="closeMobileMenu()">Hypersensibilité</a>
-    </div>
-  </details>
-  -->
-  <a href="/formations" onclick="closeMobileMenu()">Trans-formations</a>
-  <a href="/conferences-inspirantes" onclick="closeMobileMenu()">Conférences</a>
-  <a href="/blog" onclick="closeMobileMenu()">Blog</a>
-  <details class="nav-mobile-dropdown">
-    <summary>À propos</summary>
-    <div class="nav-mobile-dropdown__items">
-      <a href="/#process" onclick="closeMobileMenu()">Méthodologie</a>
-      <a href="/#temoignages" onclick="closeMobileMenu()">Témoignages</a>
-      <a href="/#faq" onclick="closeMobileMenu()">FAQ</a>
-      <a href="/mon-histoire" onclick="closeMobileMenu()">Qui suis-je</a>
-    </div>
-  </details>
-  <a href="/#contact" class="btn btn-primary" onclick="closeMobileMenu()">Réserver un appel →</a>
-</div>
-<!-- /include:header -->
-
-  <!-- ============ HERO ============ -->
-  <section class="commu-hero">
-    <p class="eyebrow">La communauté</p>
-    <h1>Présence, le cercle des leaders sensibles et ambitieux</h1>
-    <p>Un cercle choisi pour prendre sa place, s'entraîner à l'oral et grandir entouré·e de pairs qui comprennent votre exigence autant que votre sensibilité.</p>
-    <a href="mailto:contact@lauraballo.com?subject=Communaut%C3%A9%20Pr%C3%A9sence%20%E2%80%94%20liste%20d%27attente" class="commu-cta">Rejoindre la liste d'attente</a>
-    <a href="/reseau-presence" class="commu-cta secondary">Découvrir le réseau</a>
-  </section>
-
-  <!-- ============ CE QUE VOUS TROUVEZ ============ -->
-  <section class="commu-section beige">
-    <div class="commu-inner">
-      <p class="eyebrow">Au sein de la communauté</p>
-      <h2>Un cercle, et tout ce qu'il faut pour y grandir</h2>
-      <p class="intro">Présence réunit des leaders qui veulent avancer sans poser l'armure : on y entre sur sélection, on s'y engage sur une charte éthique, et on y grandit ensemble.</p>
-      <div class="commu-grid">
-        <div class="commu-card">
-          <div class="dot"></div>
-          <h3>Un cercle choisi</h3>
-          <p>Chaque membre est accueilli après un appel d'une quinzaine de minutes avec Laura. Vous savez avec qui vous partagez — et vous pouvez tout partager : doutes, victoires, prises de parole ratées, projets encore fragiles.</p>
-        </div>
-        <div class="commu-card">
-          <div class="dot"></div>
-          <h3>Les ruches</h3>
-          <p>De petits cercles par thème ou par projet pour avancer à plusieurs. Le matching vous fait rencontrer les bonnes personnes, et la messagerie reste ouverte entre membres.</p>
-        </div>
-        <div class="commu-card">
-          <div class="dot"></div>
-          <h3>Des rencontres en vrai</h3>
-          <p>La présence se vit dans un corps et dans une salle : des événements réguliers en présentiel, dont le lieu n'est visible que des inscrits, et une banque de replays pour ce que vous avez manqué.</p>
-        </div>
-        <div class="commu-card">
-          <div class="dot"></div>
-          <h3>Le parcours « Prendre sa place »</h3>
-          <p>Un parcours de leadership structuré en e-learning : un module court par semaine, des tests de personnalité qui éclairent votre façon de diriger et un journal personnel pour suivre ce qui bouge en vous.</p>
-        </div>
-        <div class="commu-card">
-          <div class="dot"></div>
-          <h3>Talk show &amp; Présence AI</h3>
-          <p>Montez sur le plateau du talk show, recevez les retours vidéo des membres et entraînez-vous à l'oral avec Présence AI, qui analyse votre prise de parole.</p>
-        </div>
-        <div class="commu-card">
-          <div class="dot"></div>
-          <h3>Des opportunités qui circulent</h3>
-          <p>Recrutements, financeurs, partenaires : un espace du forum leur est dédié, relu avant publication, pour que les bonnes portes s'ouvrent entre membres.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ ESPACE MEMBRE ============ -->
-  <section class="commu-section">
-    <div class="commu-inner commu-espace">
-      <div>
-        <p class="eyebrow">Votre espace membre</p>
-        <h2>Toute la communauté, dans une seule application</h2>
-        <ul>
-          <li>Votre profil et votre parcours de leadership</li>
-          <li>L'agenda des rencontres et les replays</li>
-          <li>Le forum, les ruches et la messagerie</li>
-          <li>Le coach Présence et l'analyse Présence AI</li>
-        </ul>
-      </div>
-      <div class="note">
-        <strong>L'application Miracle Routine est incluse</strong> pour chaque membre, afin d'installer des habitudes qui soutiennent votre énergie au quotidien — parce que la présence commence avant la prise de parole.
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CTA FINAL ============ -->
-  <section class="commu-final">
-    <h2>La communauté ouvre prochainement</h2>
-    <p>Les premières places sont réservées aux membres fondateurs. Laissez-vous une place : écrivez-nous pour être informé·e de l'ouverture et échanger avec Laura.</p>
-    <a href="mailto:contact@lauraballo.com?subject=Communaut%C3%A9%20Pr%C3%A9sence%20%E2%80%94%20liste%20d%27attente" class="commu-cta">Être informé·e du lancement</a>
-  </section>
-
-  <!-- include:footer -->
-<!-- ============================================
-     FOOTER
-     Fichier : assets/components/footer.html
-     ============================================ -->
-
-<footer class="footer">
-  <div class="footer-grid">
-    <div class="footer-brand">
-      <h3>Laura Ballo</h3>
-      <p>
-Coaching en leadership et prise de parole pour dirigeants, fondateurs et créateurs.
-Développer une présence forte, un charisme naturel et une parole qui marque.
+<!-- PROBLÉMATIQUE -->
+<section class="py-24 bg-white relative overflow-hidden">
+  <div class="blob hidden lg:block" style="width:380px;height:380px;background:var(--cream);top:5%;right:-5%;opacity:.85;z-index:0;"></div>
+  <div class="blob hidden lg:block" style="width:280px;height:280px;background:rgba(183,45,43,.06);bottom:10%;left:-4%;z-index:0;animation-delay:-6s;"></div>
+  <div class="relative max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="text-center mb-6 reveal">
+      <h2 class="mb-6" style="font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--brown-d);">Ce que tu ressens actuellement...</h2>
+      <p class="max-w-3xl mx-auto mb-16" style="color:var(--brown-m);font-size:1.5rem;line-height:1.7;">
+        Tu es <b>un·e dirigeant·e, manager ou entrepreneur·e créatif·ve et sensible</b>. Tu portes une <b>vision unique</b> mais tu n'oses pas encore l'incarner pleinement. Ce que tu te dis probablement :
       </p>
-      <div class="footer-social">
-        <a href="https://www.linkedin.com/in/lauraballo-coach-leadership/" class="social-link" aria-label="LinkedIn" target="_blank" rel="noopener">
-          <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-          </svg>
-        </a>
-        <a href="https://www.instagram.com/laura_ballo_coaching/" class="social-link" aria-label="Instagram" target="_blank" rel="noopener">
-          <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-          </svg>
-        </a>
+    </div>
+    <div class="grid lg:grid-cols-[450px_1fr] gap-12 lg:gap-24 items-start">
+      <div class="reveal-left">
+        <div class="photo-wrap overflow-hidden shadow-xl" style="aspect-ratio:3/4;">
+          <img src="assets/img/entrepreneur-sensible.webp" alt="Leader sensible" class="w-full h-full object-cover" />
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="space-y-6" id="probList"></div>
+        <div class="mt-10">
+          <p class="mb-6" style="color:var(--terra);font-size:1.125rem;font-weight:600;line-height:1.6;">La bonne nouvelle ? Tu n'es pas seul·e et tout ça peut changer ✨</p>
+          <a href="#paiement" class="btn-primary px-8 py-4 rounded-full inline-block" style="font-size:1rem;font-weight:600;">Découvrir la communauté</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAUF QUE -->
+<section class="py-12 lg:py-14" style="background:var(--warm-beige);">
+  <div class="max-w-3xl mx-auto px-6 lg:px-12 reveal">
+    <p class="mb-3" style="color:var(--brown-d);font-size:1.1875rem;line-height:1.4;font-weight:700;">
+      Sauf que
+    </p>
+    <div class="space-y-1 mb-4" style="color:var(--brown-d);font-size:1.1875rem;line-height:1.4;">
+      <div class="flex gap-3 items-start">
+        <svg class="flex-shrink-0 mt-1" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--terra)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        <p>Tu ne veux plus te cacher derrière une version diminuée de toi-même</p>
+      </div>
+      <div class="flex gap-3 items-start">
+        <svg class="flex-shrink-0 mt-1" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--terra)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        <p>Tu ne veux plus essayer de coller à des standards qui ne sont pas les tiens</p>
+      </div>
+    </div>
+    <div class="space-y-1" style="color:var(--brown-d);font-size:1.1875rem;line-height:1.4;">
+      <div class="flex gap-3 items-start">
+        <svg class="flex-shrink-0 mt-1" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        <p>Tu veux prendre ta place sans demander la permission</p>
+      </div>
+      <div class="flex gap-3 items-start">
+        <svg class="flex-shrink-0 mt-1" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        <p>Tu veux affirmer ta valeur et t'autoriser à la montrer</p>
+      </div>
+      <div class="flex gap-3 items-start">
+        <svg class="flex-shrink-0 mt-1" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        <p>Tu veux revenir à une présence authentique qui allie sensibilité et autorité</p>
+      </div>
+      <div class="flex gap-3 items-start">
+        <svg class="flex-shrink-0 mt-1" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        <p>Tu veux pouvoir t'exprimer librement sans masque, sans retenue avec ta singularité.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRANSITION -->
+<section class="py-16 bg-white">
+  <div class="max-w-3xl mx-auto px-6 lg:px-12 text-center reveal">
+    <p style="color:var(--brown-d);font-size:1.375rem;line-height:1.7;">
+      Je tenais à te dire une chose : <b>tu as le droit de prendre ta place et d'être leader avec ta sensibilité et ta singularité.</b><br/>Le réseau Présence va te permettre de revenir à ton essentiel pour incarner pleinement ton message.
+    </p>
+  </div>
+</section>
+
+<!-- MA SINGULARITÉ -->
+<section class="py-24 relative overflow-hidden" style="background:var(--warm-gray-2);">
+  <div class="absolute inset-0">
+    <div class="absolute top-10 left-1/4 w-[500px] h-[500px] rounded-full" style="background:rgba(74,59,55,.3);filter:blur(140px);"></div>
+    <div class="absolute bottom-10 right-1/4 w-[500px] h-[500px] rounded-full" style="background:rgba(74,59,55,.22);filter:blur(140px);"></div>
+  </div>
+  <div class="relative z-10 max-w-4xl mx-auto px-6 lg:px-12">
+    <div class="text-center mb-16 reveal">
+      <div class="inline-block mb-4" style="color:rgba(255,255,255,.7);font-size:.875rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;">Pourquoi ce réseau est unique</div>
+      <h2 class="mb-6 text-white" style="font-family:'Playfair Display',Georgia,serif;font-size:clamp(2rem,4vw,2.75rem);font-weight:700;">La singularité de Présence ✨</h2>
+      <p class="max-w-2xl mx-auto" style="color:rgba(255,255,255,.85);font-size:1.125rem;line-height:1.7;">Ce que tu ne trouveras nulle part ailleurs — et pourquoi ça change tout.</p>
+    </div>
+
+    <div class="space-y-8">
+
+      <div class="flex gap-6 items-start reveal">
+        <div class="flex-shrink-0 w-14 h-14 rounded-2xl flex items-center justify-center" style="background:rgba(255,255,255,.12);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <h3 class="mb-2 text-white" style="font-size:1.25rem;font-weight:700;line-height:1.3;">Une safe place et un cadre sécurisant</h3>
+          <p style="color:rgba(255,255,255,.8);font-size:1.0625rem;line-height:1.75;">Parce que le travail sur la présence et la parole peut toucher à une dimension thérapeutique, je mets en place un cadre et une déontologie claire. Il n'y a aucune obligation de faire ou de ne pas faire (on s'encourage mutuellement bien sûr). Le non-jugement et l'acceptation de chacun dans sa sensibilité et sa différence, le respect du rythme de chacun, la confidentialité ou encore le respect de soi et des autres sont absolument essentiels. Chaque membre s'engage sur une charte éthique, et la modération est attentive : le cadre soutient ta profondeur et ta vulnérabilité.</p>
+        </div>
+      </div>
+
+      <div class="flex gap-6 items-start reveal">
+        <div class="flex-shrink-0 w-14 h-14 rounded-2xl flex items-center justify-center" style="background:rgba(255,255,255,.12);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+        </div>
+        <div>
+          <h3 class="mb-2 text-white" style="font-size:1.25rem;font-weight:700;line-height:1.3;">Tu es accueilli·e comme tu es</h3>
+          <p style="color:rgba(255,255,255,.8);font-size:1.0625rem;line-height:1.75;">
+Il n'y a rien à chercher à être, tu es assez comme tu es. Tu n'as pas besoin d'être plus ou de devenir la meilleure version de toi-même, tu es parfait·e comme tu es. La présence allie énergétique et concret, elle est un retour profond à soi. Tu prends ta place ici et maintenant.</p>
+        </div>
+      </div>
+
+      <div class="flex gap-6 items-start reveal">
+        <div class="flex-shrink-0 w-14 h-14 rounded-2xl flex items-center justify-center" style="background:rgba(255,255,255,.12);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>
+        </div>
+        <div>
+          <h3 class="mb-2 text-white" style="font-size:1.25rem;font-weight:700;line-height:1.3;">Un réseau qui agit sur l'être <em>et</em> sur le faire</h3>
+          <p style="color:rgba(255,255,255,.8);font-size:1.0625rem;line-height:1.75;">Ce que je transmets ce ne sont pas que des techniques. Oui il y a de vraies techniques mais c'est surtout une manière de revenir à ton essence et d'incarner <b>pour de vrai</b>. Au sein de Présence, on travaille aussi le fait de te sentir à la hauteur pour assumer un rôle de précurseur et oser révéler ta singularité.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- POUR QUI -->
+<section class="py-24 relative overflow-hidden">
+  <div class="absolute inset-0">
+    <img src="assets/img/section-ambiance.webp" alt="" class="w-full h-full object-cover" style="opacity:.38;"/>
+    <div class="absolute inset-0" style="background:linear-gradient(180deg,rgba(248,240,236,.78),rgba(248,240,236,.88));"></div>
+  </div>
+  <div class="max-w-5xl mx-auto px-6 lg:px-12 text-center relative z-10">
+    <div class="reveal">
+      <h2 class="mb-6" style="font-size:clamp(1.75rem,3.5vw,2.5rem);font-weight:700;color:var(--brown-d);">Cette communauté est faite pour toi si...</h2>
+      <p class="mb-12 max-w-2xl mx-auto" style="color:var(--brown-m);font-size:1.125rem;line-height:1.7;">Tu diriges, manages ou entreprenezs, et tu veux assumer ton autorité sans renier ta sensibilité</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8" id="whoFor"></div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="py-24 bg-white relative overflow-hidden">
+  <div class="relative max-w-6xl mx-auto px-6 lg:px-12">
+    <div class="text-center mb-16 reveal">
+      <div class="divider"></div>
+      <h2 class="mb-6" style="font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--brown-d);">Comment on t'accompagne ? 🌟</h2>
+      <p class="max-w-3xl mx-auto" style="color:var(--brown-m);font-size:1.125rem;line-height:1.7;">Pas un énième réseau formaté, mais une vraie expérience qui mêle technique, incarnation et entraide</p>
+    </div>
+    <div class="grid lg:grid-cols-3 gap-8 mb-20" id="pillars"></div>
+
+    <div class="p-12 rounded-3xl text-white relative overflow-hidden shadow-2xl reveal" style="background:var(--warm-gray);">
+      <div class="relative z-10">
+        <div class="divider" style="background:linear-gradient(90deg,var(--terra),var(--sand));"></div>
+        <h3 class="mb-4 text-center" style="font-size:2rem;font-weight:700;">Ce que tu trouves dans le réseau 🔥</h3>
+        <p class="text-center mb-12 max-w-2xl mx-auto" style="color:rgba(255,255,255,.8);font-size:1rem;line-height:1.6;">Un cercle, et tout ce qu'il faut pour y grandir</p>
+        <div class="grid md:grid-cols-2 gap-8" id="features"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AVANTAGES -->
+<section class="py-24 relative overflow-hidden" style="background:linear-gradient(180deg,var(--cream),#fff,var(--cream));">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="text-center mb-6 reveal">
+      <div class="divider"></div>
+      <h2 class="mb-6" style="font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--brown-d);">Ce qui va changer pour toi 🔥</h2>
+      <p class="max-w-3xl mx-auto mb-16" style="color:var(--brown-m);font-size:1.25rem;line-height:1.7;">
+        Au sein du <b>réseau Présence</b>, tu vas vivre une <b>transformation profonde</b>. Voici ce qui change concrètement dans ta vie et ton leadership :
+      </p>
+    </div>
+    <div class="grid lg:grid-cols-[1fr_550px] gap-12 lg:gap-24 items-start">
+      <div class="reveal-left space-y-6" id="benefits"></div>
+      <div class="reveal-right">
+        <div class="overflow-hidden" style="aspect-ratio:3/4;">
+          <img src="assets/img/transformation.webp" alt="Transformation" class="w-full h-full object-cover"/>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ACCENT INTRO TÉMOIGNAGES -->
+<section class="py-20" style="background:#6E6557;">
+  <div class="max-w-3xl mx-auto px-6 lg:px-12 text-center reveal">
+    <p class="text-white" style="font-size:1.5rem;line-height:1.6;font-weight:500;">
+      Lorsque tu prends ta place, tu n'as plus besoin de prouver, d'être validé·e par les autres ou de chercher à être. Tu incarnes ta présence et ton message.<br/>
+    </p>
+  </div>
+</section>
+
+<!-- TÉMOIGNAGES -->
+<section class="py-24 bg-white relative overflow-hidden">
+  <div class="blob hidden lg:block" style="width:340px;height:340px;background:var(--cream);top:10%;left:-6%;opacity:.75;z-index:0;animation-delay:-5s;"></div>
+  <div class="blob hidden lg:block" style="width:280px;height:280px;background:rgba(183,45,43,.05);bottom:5%;right:-4%;z-index:0;animation-delay:-11s;"></div>
+  <div class="relative max-w-6xl mx-auto px-6 lg:px-12">
+    <div class="text-center mb-16 reveal">
+      <div class="divider"></div>
+      <h2 class="mb-6" style="font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--brown-d);">Ils ont sauté le pas 💬</h2>
+      <p class="max-w-2xl mx-auto" style="color:var(--brown-m);font-size:1.125rem;line-height:1.7;">Les transformations vécues par les personnes accompagnées par Laura</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8" id="testi"></div>
+  </div>
+</section>
+
+<!-- QUI SUIS-JE -->
+<section class="py-24 relative overflow-hidden" style="background:#ffffff;">
+  <div class="relative max-w-6xl mx-auto px-6 lg:px-12">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+      <div class="reveal-left text-center lg:px-4">
+        <h2 class="mb-10" style="font-family:'Playfair Display',Georgia,serif;font-size:clamp(2rem,3.5vw,2.75rem);font-weight:700;color:#1a1a1a;line-height:1.15;">Bonjour,<br/>je m'appelle Laura !</h2>
+        <div class="space-y-6 mb-10 max-w-lg mx-auto" style="color:#3a3a3a;font-size:1rem;line-height:1.75;">
+          <p>Coach et formatrice en leadership et prise de parole, j'ai accompagné plus de 2 500 personnes et j'interviens auprès d'organisations publiques et privées sur des enjeux d'affirmation de soi, de communication et de leadership.</p>
+          <p>À la croisée de la stratégie, des émotions et de l'expression, mon approche s'appuie sur un parcours singulier : école de commerce (EDHEC), arts de la scène (chant lyrique, théâtre, méthode Meisner), hypnothérapie, PNL et pratiques énergétiques.</p>
+          <p>Autrice de <em>Vos recettes anti-trac pour prendre la parole</em> et hôte du podcast <em>Expression</em>, j'œuvre à faire émerger des leaders incarnés, qui allient sens et présence.</p>
+        </div>
+        <div class="parisienne" style="color:#1a1a1a;font-size:3.5rem;line-height:1;">Laura B.</div>
+      </div>
+      <div class="reveal-scale">
+        <div class="photo-wrap overflow-hidden" style="aspect-ratio:4/5;">
+          <img src="assets/img/laura-portrait.webp" alt="Laura" class="w-full h-full object-cover"/>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORYTELLING -->
+<section class="py-32 relative overflow-hidden">
+  <!-- Background photo avec effet figé au scroll -->
+  <div class="absolute inset-0 bg-center bg-cover" style="background-image:url('/assets/img/section-ambiance.webp');background-attachment:fixed;"></div>
+  <!-- Voile crème au-dessus de l'image -->
+  <div class="absolute inset-0" style="background:linear-gradient(135deg,rgba(248,240,236,.8),rgba(255,255,255,.72),rgba(237,209,191,.82));"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="max-w-4xl reveal" style="background:rgba(255,255,255,.6);padding:3rem 2.5rem;">
+      <div class="inline-block mb-4" style="color:var(--terra);font-size:.875rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;">
+        Une histoire vraie
+      </div>
+      <h2 class="mb-10" style="font-family:'Playfair Display',Georgia,serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--brown-d);line-height:1.2;">
+        Comment tout a commencé
+      </h2>
+      <div class="space-y-5" style="color:var(--brown-d);font-size:1.0625rem;line-height:1.85;">
+        <p>Pendant plusieurs années, que ce soit dans ma vie personnelle ou professionnelle, j'avais ce sentiment de ne pas rentrer dans les cases, dans le moule, de ne pas être à ma place.</p>
+        <p>D'être trop ou pas assez. Pas assez grande, pas assez parfaite : « <em>tu es un volcan émotionnel</em> », « <em>tu en fais trop</em> » me disait-on. Mes émotions ne rentraient pas dans le cadre — compliqué de faire rentrer un rond dans un carré — alors je me suis amputée d'une partie de moi-même. Ça a été ma <b>stratégie de survie</b> pendant des années.</p>
+        <p>J'essayais d'atteindre un standard de leadership, d'abord en entreprise puis dans le développement personnel, de devenir la meilleure version de moi-même, une version parfaite. Pour enfin entrer dans les cases et avoir le sentiment d'appartenir, d'exister.</p>
+        <p>Sauf que la réalité, c'est que cette stratégie m'a éloignée de moi-même. À vouloir être validée par les autres, je me suis perdue : plusieurs burn out dans ma vie professionnelle, des relations sentimentales qui ne fonctionnaient pas. S'adapter en permanence aux autres, ça a un coût.</p>
+        <p>Le déclic, je l'ai eu en traversant une relation toxique. J'étais seule face au groupe. Je me suis effondrée. J'ai remis en question ce que j'étais, mon intégrité, mes valeurs.</p>
+        <p>Et puis j'ai compris une chose : <b>les autres n'avaient pas le pouvoir de me définir.</b></p>
+        <p>Je me suis progressivement relevée. J'ai repris mon pouvoir, je me suis reliée à moi, à mes besoins. J'ai appris à me défaire des « <em>il faut</em> » qui n'étaient pas les miens et qui pourtant dictaient mes choix.</p>
+        <p>J'ai appris à fonctionner en cohérence avec ce que je suis, avec mes valeurs. À poser des limites fermes, parfois non négociables. À oser un avis différent, à l'affirmer même quand il détonne.</p>
+        <p>Aujourd'hui, je n'essaie plus de rentrer dans les cases.</p>
+        <p>Je ne cherche plus à être acceptée. Je suis, simplement. Je prends ma place et je ne demande plus la permission. C'est aussi la richesse de ce parcours que je transmets.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BANDEAU PROMESSE -->
+<section class="w-full" style="background:#6E6557;">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 py-16 lg:py-20">
+    <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+
+      <!-- Colonne gauche : logo -->
+      <div class="flex justify-center lg:justify-end">
+        <img src="assets/img/logo-presence.webp" alt="Logo réseau Présence" style="max-width:340px;width:100%;height:auto;" />
+      </div>
+
+      <!-- Colonne droite : promesse (centrée) -->
+      <div class="text-center">
+        <p class="text-white" style="font-size:1.5rem;line-height:1.6;font-weight:500;">
+          La communauté qui t'aide à incarner ta parole et ta présence avec authenticité. Pour les leaders sensibles et ambitieux qui veulent prendre leur place avec clarté, justesse et impact.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 3 RAISONS -->
+<section class="py-24 relative overflow-hidden">
+  <div class="absolute inset-0" style="background:linear-gradient(180deg,rgba(255,255,255,1),rgba(248,240,236,1));"></div>
+  <div class="max-w-6xl mx-auto px-6 lg:px-12 relative z-10">
+    <div class="text-center mb-16 reveal">
+      <div class="divider"></div>
+      <h2 class="mb-6" style="font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--brown-d);">Pourquoi rejoindre la communauté ? 💎</h2>
+      <p class="max-w-2xl mx-auto" style="color:var(--brown-m);font-size:1.125rem;line-height:1.7;">
+        Trois raisons essentielles qui font toute la différence
+      </p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8" id="reasons"></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="py-24 bg-white relative overflow-hidden">
+  <div class="relative max-w-4xl mx-auto px-6 lg:px-12">
+    <div class="text-center mb-16 reveal">
+      <div class="divider"></div>
+      <h2 class="mb-6" style="font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--brown-d);">Tu te poses peut-être ces questions</h2>
+      <p class="max-w-2xl mx-auto" style="color:var(--brown-m);font-size:1.125rem;line-height:1.7;">Les vraies questions qu'on n'ose pas toujours poser.</p>
+    </div>
+    <div class="space-y-4" id="faq"></div>
+  </div>
+</section>
+
+<!-- TARIF FONDATEUR -->
+<section id="formules" class="py-24 relative overflow-hidden" style="background:var(--light-beige);">
+    <div class="blob hidden lg:block" style="width:500px;height:500px;background:rgba(183,45,43,.05);top:-10%;left:-8%;z-index:0;animation-delay:-4s;"></div>
+    <div class="blob hidden lg:block" style="width:400px;height:400px;background:rgba(255,255,255,.6);bottom:-10%;right:-6%;z-index:0;animation-delay:-10s;"></div>
+    <div class="relative max-w-6xl mx-auto px-6 lg:px-12">
+    <div class="text-center mb-16 reveal">
+      <div class="divider"></div>
+      <h2 class="mb-6" style="font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--brown-d);">Le tarif fondateur : plus tôt tu entres, moins tu payes ☀️</h2>
+      <p class="max-w-2xl mx-auto" style="color:var(--brown-m);font-size:1.125rem;line-height:1.7;">
+        Le tarif commence à 30 €/mois pour les 10 premières places, puis augmente de 10 € toutes les 10 places. Au-delà de 60 membres, l'abonnement est à 90 €/mois.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4 mb-12 reveal">
+      <div class="palier ouvert">
+        <div class="prix">30 €<span style="font-size:.9rem;font-weight:400;">/mois</span></div>
+        <div class="places">Places 1 à 10</div>
+        <span class="statut">Ouvert</span>
+      </div>
+      <div class="palier">
+        <div class="prix">40 €<span style="font-size:.9rem;font-weight:400;">/mois</span></div>
+        <div class="places">Places 11 à 20</div>
+        <span class="statut">À venir</span>
+      </div>
+      <div class="palier">
+        <div class="prix">50 €<span style="font-size:.9rem;font-weight:400;">/mois</span></div>
+        <div class="places">Places 21 à 30</div>
+        <span class="statut">À venir</span>
+      </div>
+      <div class="palier">
+        <div class="prix">60 €<span style="font-size:.9rem;font-weight:400;">/mois</span></div>
+        <div class="places">Places 31 à 40</div>
+        <span class="statut">À venir</span>
+      </div>
+      <div class="palier">
+        <div class="prix">70 €<span style="font-size:.9rem;font-weight:400;">/mois</span></div>
+        <div class="places">Places 41 à 50</div>
+        <span class="statut">À venir</span>
+      </div>
+      <div class="palier">
+        <div class="prix">80 €<span style="font-size:.9rem;font-weight:400;">/mois</span></div>
+        <div class="places">Places 51 à 60</div>
+        <span class="statut">À venir</span>
+      </div>
+      <div class="palier">
+        <div class="prix">90 €<span style="font-size:.9rem;font-weight:400;">/mois</span></div>
+        <div class="places">Au-delà de 60</div>
+        <span class="statut">Tarif normal</span>
       </div>
     </div>
 
-    <div class="footer-column">
-      <h4>Ressources</h4>
-      <a href="/blog">Blog</a>
-      <a href="/formations">Formations</a>
-      <a href="/resultats">Nos résultats</a>
-      <a href="/#temoignages">Témoignages</a>
-      <a href="/#faq">FAQ</a>
-    </div>
-    
-    <div class="footer-column">
-      <h4>Contact</h4>
-      <a href="mailto:contact@lauraballo.com">contact@lauraballo.com</a>
-      <a href="tel:+33643037926">+33 6 43 03 79 26</a>
-      <a href="/#contact">Réserver un appel</a>
+    <div class="max-w-3xl mx-auto p-10 rounded-3xl reveal" style="background:#ffffff;border:2.5px solid var(--terra);box-shadow:0 25px 50px -15px rgba(183,45,43,.25);">
+      <h3 class="title-abhaya mb-3 text-center" style="color:var(--brown-d);font-size:1.75rem;font-weight:600;">Entrer au palier ouvert : 30 €/mois</h3>
+      <p class="text-center mb-8" style="color:var(--brown-m);font-size:.9375rem;line-height:1.6;">
+        Pendant tes 6 premiers mois, puis 90 €/mois — soit <b>360 € économisés</b>. Ton palier est celui ouvert au moment de ton entrée, et tu commences par <b>14 jours d'essai</b>.
+      </p>
+      <p class="text-center mb-6" style="color:var(--brown-d);font-size:.9375rem;font-weight:600;">Le même réseau, quel que soit ton palier :</p>
+      <ul class="space-y-3 mb-8 max-w-md mx-auto" style="color:var(--brown-d);font-size:.9375rem;line-height:1.6;">
+        <li class="flex gap-2"><span style="color:var(--terra);flex-shrink:0;font-weight:700;">✓</span><span>La communauté et les ruches</span></li>
+        <li class="flex gap-2"><span style="color:var(--terra);flex-shrink:0;font-weight:700;">✓</span><span>Les rencontres en présentiel et les replays</span></li>
+        <li class="flex gap-2"><span style="color:var(--terra);flex-shrink:0;font-weight:700;">✓</span><span>Le parcours « Prendre sa place » et les tests de personnalité</span></li>
+        <li class="flex gap-2"><span style="color:var(--terra);flex-shrink:0;font-weight:700;">✓</span><span>Le talk show et Présence AI</span></li>
+        <li class="flex gap-2"><span style="color:var(--terra);flex-shrink:0;font-weight:700;">✓</span><span>L'espace opportunités</span></li>
+        <li class="flex gap-2"><span style="color:var(--terra);flex-shrink:0;font-weight:700;">✓</span><span>L'application Miracle Routine incluse</span></li>
+      </ul>
+      <a href="https://calendly.com/laura-ballo1993/rendez-vous-reseau-presence" target="_blank" rel="noopener" class="btn-primary w-full px-6 py-4 rounded-full text-center inline-block" style="font-size:1rem;font-weight:600;">Réserver mon appel de 15 min</a>
+      <p class="text-center mt-6" style="color:var(--brown-m);font-size:.875rem;line-height:1.6;">
+        Ton tarif fondateur s'applique pendant tes 6 premiers mois. L'abonnement passe ensuite automatiquement à 90 €/mois, sans aucune démarche de ta part.
+      </p>
     </div>
   </div>
+</section>
 
-  <div class="footer-bottom">
-    <p>© 2026 Laura Ballo • Coaching Leadership Premium • Tous droits réservés</p>
-    <div class="footer-legal">
-      <a href="/legal/mentions-legales">Mentions légales</a>
-      <a href="/legal/politique-confidentialite">Confidentialité</a>
-      <a href="/legal/cgv">CGV coaching</a>
-      <a href="/legal/cgv-formation">CGV formation</a>
-      <button onclick="CookieConsent.showBanner()" class="footer-cookie-btn">Cookies</button>
+<!-- CTA FINAL -->
+<section class="py-24 relative overflow-hidden" style="background:var(--taupe);">
+  <div class="relative z-10 max-w-4xl mx-auto px-6 lg:px-12 text-center">
+    <div class="reveal">
+      <div class="w-20 h-1 mx-auto mb-8 rounded-full" style="background:rgba(255,255,255,.8);"></div>
+      <h2 class="mb-6 text-white" style="font-size:clamp(2rem,5vw,3.5rem);font-weight:700;text-shadow:0 2px 10px rgba(0,0,0,.3);">Prêt·e à prendre ta place ?</h2>
+      <p class="mb-10 max-w-2xl mx-auto" style="color:rgba(255,255,255,.95);font-size:1.25rem;line-height:1.7;">
+        Rejoins un cercle de leaders sensibles et ambitieux qui osent être eux-mêmes et rayonner leur présence unique.
+      </p>
+      <p class="mb-10 max-w-2xl mx-auto" style="color:rgba(255,255,255,.9);font-size:1.0625rem;line-height:1.7;">
+        Avant d'entrer, nous prenons 15 minutes pour faire connaissance et vérifier ensemble que Présence correspond à ce que tu cherches — c'est ce qui préserve la safe place.
+      </p>
+
+      <a href="https://calendly.com/laura-ballo1993/rendez-vous-reseau-presence" target="_blank" rel="noopener" id="paiement" class="inline-block px-10 py-5 rounded-full mb-8" style="background:#fff;color:var(--terra);font-size:1.125rem;font-weight:700;box-shadow:0 25px 50px -12px rgba(0,0,0,.3);transition:transform .2s,box-shadow .2s;">
+        Réserver mon appel de 15 min →
+      </a>
+
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-3 justify-center" style="color:rgba(255,255,255,.95);font-size:.875rem;">
+        <div class="flex items-center gap-2"><span style="font-size:1.25rem;">✓</span> Appel découverte gratuit</div>
+        <div class="flex items-center gap-2"><span style="font-size:1.25rem;">✓</span> 14 jours d'essai</div>
+        <div class="flex items-center gap-2"><span style="font-size:1.25rem;">✓</span> Tarif fondateur dès 30 €/mois</div>
+      </div>
     </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-10 border-t" style="background:#ffffff;border-color:rgba(183,45,43,.3);">
+  <div class="max-w-6xl mx-auto px-6 lg:px-12">
+    <nav class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mb-4" style="font-size:.875rem;">
+      <a href="/legal/mentions-legales" style="color:var(--brown-m);" class="hover:text-[color:var(--terra)] transition-colors">Mentions légales</a>
+      <a href="/legal/politique-confidentialite" style="color:var(--brown-m);" class="hover:text-[color:var(--terra)] transition-colors">Confidentialité</a>
+      <a href="/legal/cgv" style="color:var(--brown-m);" class="hover:text-[color:var(--terra)] transition-colors">CGV</a>
+    </nav>
+    <p class="text-center" style="color:var(--taupe-warm);font-size:.8125rem;">© 2026 Laura Ballo — Tous droits réservés</p>
   </div>
 </footer>
-<!-- /include:footer -->
-  <!-- include:cookies -->
-<!-- ============================================
-     BANNIÈRE COOKIES RGPD
-     Fichier : assets/components/cookies.html
-     ============================================ -->
 
-<!-- Overlay d'arrière-plan -->
-<div class="cc-overlay" id="ccOverlay"></div>
+<script>
+// Data injection
+const X_ICON = '<svg class="flex-shrink-0 mt-1" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+const CHK_G = '<svg class="flex-shrink-0 mt-1" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+const CHK_S = '<svg class="flex-shrink-0 mt-1" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--sand)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
 
-<!-- Bannière principale -->
-<div class="cc-banner" id="ccBanner" role="dialog" aria-labelledby="ccTitle" aria-describedby="ccText">
-  <div class="cc-wrapper">
-    <!-- Titre -->
-    <h2 class="cc-title" id="ccTitle">🍪 Gestion des cookies</h2>
-    
-    <!-- Texte légal -->
-    <p class="cc-text" id="ccText">
-      Pour vous offrir la meilleure expérience, nous utilisons des technologies telles que les cookies 
-      pour stocker et accéder aux informations de votre appareil. Consentir à ces technologies nous permet 
-      de traiter des données comme votre comportement de navigation ou les identifiants uniques sur ce site. 
-      Ne pas consentir ou retirer votre consentement peut affecter certaines fonctionnalités.
-    </p>
-    
-    <!-- Boutons principaux -->
-    <div class="cc-buttons">
-      <button class="cc-btn cc-btn-accept" id="ccAcceptAll">Tout accepter</button>
-      <button class="cc-btn cc-btn-reject" id="ccRejectAll">Tout refuser</button>
-      <button class="cc-btn cc-btn-settings" id="ccShowSettings">Paramétrer mes choix</button>
-    </div>
-    
-    <!-- Panneau des paramètres détaillés -->
-    <div class="cc-settings-panel" id="ccSettingsPanel">
-      <h3 class="cc-settings-title">Paramétrer vos préférences</h3>
-      
-      <!-- Cookies nécessaires (toujours actifs) -->
-      <div class="cc-option">
-        <div class="cc-option-info">
-          <p class="cc-option-label">Cookies nécessaires</p>
-          <p class="cc-option-desc">
-            Essentiels au fonctionnement du site. Ils permettent la navigation et l'accès aux zones sécurisées.
-          </p>
-        </div>
-        <label class="cc-toggle">
-          <input type="checkbox" checked disabled>
-          <span class="cc-toggle-slider"></span>
-        </label>
-      </div>
-      
-      <!-- Cookies analytiques -->
-      <div class="cc-option">
-        <div class="cc-option-info">
-          <p class="cc-option-label">Cookies analytiques</p>
-          <p class="cc-option-desc">
-            Nous aident à comprendre comment les visiteurs interagissent avec le site, de manière anonyme.
-          </p>
-        </div>
-        <label class="cc-toggle">
-          <input type="checkbox" id="ccAnalytics">
-          <span class="cc-toggle-slider"></span>
-        </label>
-      </div>
-      
-      <!-- Cookies marketing -->
-      <div class="cc-option">
-        <div class="cc-option-info">
-          <p class="cc-option-label">Cookies marketing</p>
-          <p class="cc-option-desc">
-            Utilisés pour vous proposer des contenus et publicités adaptés à vos centres d'intérêt.
-          </p>
-        </div>
-        <label class="cc-toggle">
-          <input type="checkbox" id="ccMarketing">
-          <span class="cc-toggle-slider"></span>
-        </label>
-      </div>
-      
-      <!-- Boutons de sauvegarde -->
-      <div class="cc-settings-buttons">
-        <button class="cc-btn cc-btn-accept" id="ccSaveSettings">Enregistrer mes choix</button>
-      </div>
-    </div>
-  </div>
-</div>
+const probs = [
+  ["Tu n'oses pas habiter ta place.","Tu sais que tu as une vision singulière et forte à incarner et pourtant tu ne te l'autorises pas encore vraiment."],
+  ["Malgré ton niveau et tes responsabilités tu doutes de ta légitimité.","Il y a toujours cette sensation de ne pas être assez, de ne pas te sentir à la hauteur. Tu as du mal à reconnaitre ton talent."],
+  ["Tu ne te positionnes pas clairement.","Ton message est large mais trop dilué, au final tu as l'impression de ne pas te différencier."],
+  ["Tu n'oses pas te montrer et devenir visible.","Tu restes dans l'ombre, en coulisse alors que clairement ton rôle est sur le devant de la scène. Le plus frustrant pour toi… c'est de voir d'autres profils parfois moins compétents prendre une place qui est la tienne."],
+  ["Tu as peur du jugement de l'autre","Oser prendre la parole de manière authentique est compliqué, tu as l'impression de porter un masque et de te cacher face à la critique. Tu diminues la puissance et l'importance de ton message"],
+  ["Tu te censures dans ton expression.","Tu as appris à lisser tes émotions, à arrondir les angles, à ne surtout pas exprimer ce qui pourrait déranger. Tu n'oses pas affirmer un point de vue différent des autres, alors que là est précisément ta valeur."]
+];
+document.getElementById('probList').innerHTML = probs.map(([t,x])=>`<div class="flex gap-3 items-start">${X_ICON}<p style="color:var(--brown-d);font-size:1.1875rem;line-height:1.7;"><b>${t}</b> ${x}</p></div>`).join('');
 
-<!-- Lien pour modifier les choix (affiché après consentement) -->
-<button class="cc-reopen-link" id="ccReopenLink">🍪 Gérer les cookies</button>
-<!-- /include:cookies -->
-  <script src="/assets/js/includes.js"></script>
+const SPARK = '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>';
+const HEART = '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
+const ZAP = '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>';
+const who = [
+  [SPARK,"Tu es créatif·ve","Tu portes une vision unique et tu veux la partager au monde"],
+  [HEART,"Tu es sensible","Ta sensibilité est une force que tu veux assumer pleinement"],
+  [ZAP,"Tu as des responsabilités","Tu diriges, tu inspires, tu veux incarner ton leadership"]
+];
+document.getElementById('whoFor').innerHTML = who.map(([ic,t,d])=>`<div class="bg-white p-8 rounded-3xl shadow-lg reveal"><div class="w-24 h-24 flex items-center justify-center mx-auto mb-6" style="color:var(--terra);">${ic}</div><h3 class="mb-4" style="color:var(--brown-d);font-size:1.25rem;font-weight:700;">${t}</h3><p style="color:var(--brown-m);font-size:1rem;line-height:1.6;">${d}</p></div>`).join('');
 
+const pillars = [
+  ["🔥","Puissance","T'ancrer dans ton corps, ressentir tes émotions et les assumer comme ta source de puissance"],
+  ["✨","Présence signature","Revenir à ton essentiel, te reconnecter à ton pouvoir personnel et l'incarner pleinement dans ta vie"],
+  ["🎙️","Parole incarnée","Prendre la parole avec assurance, exprimer tes émotions et transformer ta sensibilité en force"]
+];
+document.getElementById('pillars').innerHTML = pillars.map(([e,t,d])=>`<div class="p-8 rounded-3xl reveal" style="background:var(--cream);"><div class="mb-4" style="font-size:3rem;">${e}</div><h3 class="mb-4" style="color:var(--terra);font-size:1.5rem;font-weight:700;">${t}</h3><p style="color:var(--brown-d);font-size:1rem;line-height:1.7;">${d}</p></div>`).join('');
+
+const features = [
+  ["🎯","Le parcours « Prendre sa place »","Un parcours de leadership structuré en e-learning : un module court par semaine, des tests de personnalité qui éclairent ta façon de diriger, et un journal personnel pour suivre ce qui bouge en toi."],
+  ["🎤","Talk show & Présence AI","Monte sur le plateau du talk show, reçois les retours vidéo des membres sur tes prises de parole et entraîne-toi à l'oral avec Présence AI, qui analyse ta prise de parole."],
+  ["🐝","Les ruches","De petits cercles par thème ou par projet pour avancer à plusieurs. Le matching te fait rencontrer les bonnes personnes, et la messagerie reste ouverte entre membres."],
+  ["📍","Des rencontres en vrai","La présence se vit dans un corps et dans une salle : des événements réguliers en présentiel, dont le lieu n'est visible que des inscrits, et une banque de replays pour ce que tu as manqué."],
+  ["💼","Un espace opportunités","Recrutements, financeurs, partenaires : un espace du forum leur est dédié, relu avant publication, pour que les bonnes portes s'ouvrent entre membres."],
+  ["📱","Miracle Routine incluse","L'application Miracle Routine est incluse pour chaque membre, afin d'installer des habitudes qui soutiennent ton énergie au quotidien."]
+];
+document.getElementById('features').innerHTML = features.map(([e,t,d])=>`<div class="p-8 rounded-2xl" style="background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);"><div class="flex items-center gap-3 mb-4"><div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background:linear-gradient(135deg,var(--terra),var(--sand));font-size:1.5rem;">${e}</div><h4 style="font-size:1.25rem;font-weight:700;">${t}</h4></div><p style="color:rgba(255,255,255,.9);font-size:1rem;line-height:1.6;">${d}</p></div>`).join('');
+
+const benefits = [
+  ["Reprendre ta place sans demander la permission","Oser occuper l'espace qui est le tien, sans te justifier ni t'excuser — dans ta vie comme dans ta vie professionnelle."],
+  ["Affirmer ton autorité et ton avis, même quand il détonne","Porter ta vision singulière avec confiance, devenir précurseur."],
+  ["Poser des limites fermes, parfois non négociables","Apprendre à dire non sans culpabilité, à te protéger sans devenir rigide. Arrêter de t'effacer pour les autres."],
+  ["Fonctionner en cohérence avec qui tu es","Prendre des décisions qui découlent de tes valeurs, pas des attentes des autres ou des « il faut » qui ne t'appartiennent pas."],
+  ["Transformer ta sensibilité en force d'impact","Faire de ta sensibilité un atout stratégique plutôt qu'une faiblesse. Cesser de t'amputer d'une partie de toi."],
+  ["Te sentir pleinement légitime","Te sentir capable d'assumer pleinement des fonctions à responsabilité en te sentant à la hauteur et sans te nier"],
+  ["Incarner ta parole et ta présence avec vérité et justesse","Porter des messages forts qui te ressemblent et oser te mettre en lumière."],
+  ["Te libérer du besoin de validation","Construire une autorité naturelle ancrée en toi, qui ne dépend plus du regard ni de l'accord des autres."]
+];
+document.getElementById('benefits').innerHTML = benefits.map(([t,x])=>`<div class="flex gap-3 items-start">${CHK_G}<p style="color:var(--brown-d);font-size:1.1875rem;line-height:1.7;"><b>${t}</b> : ${x}</p></div>`).join('');
+
+const testis = [
+  ["Samuel P.","Chef de chœur et coach","Hyper énergique, très impliquée, pro et knowledgeable sur son sujet ! Merci Laura, grâce à toi, je suis davantage connecté aux publics auxquels je parle, que ça soit en réunion, conférence, Zoom… Je recommande chaudement Laura pour améliorer votre confiance en vous et votre aisance à l'oral !","/assets/img/temoignage-samuel.jpg"],
+  ["Sandrine","Thérapeute","Je me suis retrouvée, je me suis éveillée, j'ai repris confiance en moi, ça a été juste magique pour moi. Je ne remercierais jamais assez Laura pour ça, pour ce coaching. Pour moi c'est un tout qui a fait que je me suis révélée, qu'à l'intérieur de moi tout a changé.","/assets/img/temoignage-sandrine.jpg"],
+  ["Romain B.","Créateur de site web","Laura est une coach versée dans l'empathie. Elle est très à l'écoute de ses clients. Soucieuse de leur succès, elle fournit un accompagnement en profondeur de qualité. Je recommande !","assets/img/temoignage-romain.jpg"]
+];
+document.getElementById('testi').innerHTML = testis.map(([n,r,t,img])=>`<div class="card-testi bg-white p-8 rounded-3xl reveal"><div class="flex items-center gap-4 mb-6"><div class="w-16 h-16 rounded-full overflow-hidden" style="box-shadow:0 0 0 4px rgba(183,45,43,.2);"><img src="${img}" alt="${n}" class="w-full h-full object-cover"/></div><div><p style="color:var(--brown-d);font-size:1.125rem;font-weight:600;margin:0;">${n}</p><p style="color:var(--terra);font-size:.875rem;font-weight:500;margin:0;">${r}</p></div></div><div class="relative"><div class="absolute -left-2 -top-2" style="color:rgba(183,45,43,.2);font-size:4rem;line-height:1;">"</div><p class="relative z-10 pl-6" style="color:var(--brown-d);font-size:1rem;line-height:1.7;">${t}</p></div></div>`).join('');
+
+const reasons = [
+  ["01","Une approche incarnée et sensorielle","Pas de théorie hors-sol. Le parcours mêle ressenti corporel, exercices pratiques et transmission concrète pour des transformations qui s'ancrent vraiment."],
+  ["02","Une safe place bienveillante et exigeante","Un cercle choisi de leaders sensibles et ambitieux, où tu peux oser, te tromper, grandir et être pleinement toi-même en toute sécurité. Chaque membre entre après un appel et s'engage sur une charte éthique."],
+  ["03","Un tarif fondateur accessible","Dès 30 €/mois pour les 10 premières places, avec 14 jours d'essai, des replays et des ressources accessibles à ton rythme. Tu progresses quand tu veux, où tu veux."]
+];
+document.getElementById('reasons').innerHTML = reasons.map(([n,t,d])=>`<div class="p-8 rounded-3xl reveal" style="background:var(--cream);"><div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-6" style="background:var(--terra);color:#fff;font-size:1.5rem;font-weight:800;">${n}</div><h3 class="mb-4" style="color:var(--brown-d);font-size:1.375rem;font-weight:700;">${t}</h3><p style="color:var(--brown-m);font-size:1rem;line-height:1.7;">${d}</p></div>`).join('');
+
+const faqs = [
+  ["Pourquoi un appel avant d'entrer ?","Pour préserver l'esprit du réseau : un cercle bienveillant et exigeant, où chacun peut se montrer tel qu'il est. L'appel dure environ 15 minutes. Il nous permet de faire connaissance et de vérifier ensemble que Présence répond bien à ce que tu viens chercher."],
+  ["Comment fonctionne le tarif fondateur ?","Le tarif commence à 30 €/mois pour les 10 premières places, puis augmente de 10 € toutes les 10 places. Au-delà de 60 membres, l'abonnement est à 90 €/mois. Ton tarif fondateur s'applique pendant tes 6 premiers mois, puis l'abonnement passe automatiquement à 90 €/mois, sans aucune démarche de ta part. Et tu commences par 14 jours d'essai."],
+  ["Faut-il être dirigeant·e pour rejoindre le réseau ?","Présence réunit des dirigeants, des managers et des entrepreneurs. Ce qui compte, c'est l'envie d'assumer ton leadership en restant fidèle à ta sensibilité."],
+  ["Je suis trop réservé·e pour m'exprimer devant le groupe. C'est éliminatoire ?","Non. Beaucoup de membres restent silencieux pendant des semaines avant de prendre la parole — et c'est parfaitement accueilli. Ta simple présence à l'écoute fait déjà partie du travail, parce que s'autoriser à être là, c'est déjà prendre sa place. Mon objectif est de proposer une safe place au sein de laquelle tu es totalement libre."],
+  ["Que se passe-t-il si je rate une rencontre ?","Les rencontres sont enregistrées et disponibles en replay dans ton espace membre, sans limite de temps. Tu peux aussi poser tes questions à l'avance si tu sais que tu ne pourras pas être présent·e."],
+  ["Je suis déjà accompagné·e par Laura en individuel : ai-je accès au réseau ?","Oui. Les personnes en accompagnement individuel font partie du réseau pendant leur accompagnement, et jusqu'à 6 mois après la fin de celui-ci."],
+  ["C'est encore un truc de développement personnel vague ?","Non. Le travail est concret : exercices somatiques pour t'ancrer, méthode de prise de parole en public, travail sur les drivers (sois fort, sois parfait...), écoute active, questionnement, reformulation. Tu repars avec des outils concrets pour t'affirmer et oser être pleinement toi, pas juste des « bonnes vibrations »."],
+  ["Je suis déjà accompagné·e par un thérapeute ou un coach. C'est compatible ?","Cela peut tout à fait être compatible. Mon objectif est de t'accompagner à prendre la meilleure décision adaptée à ton besoin. Je te propose de <a href=\"https://calendly.com/laura-ballo1993/rendez-vous-reseau-presence\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--accent);text-decoration:underline;font-weight:600;\">prendre rendez-vous</a> pour en discuter directement. Parfois, je peux demander l'aval du professionnel de santé concerné pour être sûre que l'accompagnement soit adapté et corresponde au mieux à ton besoin."]
+];
+document.getElementById('faq').innerHTML = faqs.map(([q,a],i)=>`<details class="reveal" style="border-bottom:1px solid rgba(111,101,87,.12);"><summary style="padding:1.75rem 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:3rem;"><span style="font-size:1.25rem;font-weight:500;color:var(--brown-d);line-height:1.45;flex:0 1 75%;">${q}</span><span class="faq-icon" style="color:var(--brown-m);font-size:1.75rem;line-height:1;flex-shrink:0;font-weight:300;">+</span></summary><div style="padding:0 0 2rem;color:var(--brown-m);font-size:1.125rem;line-height:1.8;max-width:85%;">${a}</div></details>`).join('');
+
+// Reveal on scroll
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('in'), i*60);
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:.12,rootMargin:'0px 0px -80px 0px'});
+document.querySelectorAll('.reveal,.reveal-scale,.reveal-left,.reveal-right').forEach(el=>io.observe(el));
+</script>
 </body>
 </html>
