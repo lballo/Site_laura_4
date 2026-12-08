@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Test – Mes drivers | Laura Ballo</title>
+<meta name="description" content="40 affirmations pour repérer vos principaux drivers : sois parfait, sois fort, fais plaisir, dépêche-toi, fais des efforts.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Open+Sans:wght@300;400;500;600&display=swap">
+<style>
+:root {
+  --bg: #F3ECE8; --panel: #FAF4EF; --line: #E3D8CF; --line-2: #CDBFB4;
+  --ink: #3D3128; --ink-2: #6C6059; --muted: #7D716A; --white: #FFFFFF;
+  --accent: #A83932; --accent-2: #AA564C; --gold: #C4A574; --gold-2: #E0D3BD; --taupe: #AFA098;
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 400; text-wrap: balance; letter-spacing: -0.01em; }
+p { margin: 0; }
+button { font: inherit; color: inherit; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+.gutter { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1120px; margin: 0 auto; }
+.read { max-width: 760px; margin: 0 auto; }
+.eyebrow { font: 600 11px/1.4 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 12px; }
+.eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--line-2); }
+.eyebrow.red { color: var(--accent); }
+.eyebrow.red::before { background: var(--accent); }
+.muted { color: var(--ink-2); }
+.small { font-size: 13px; color: var(--muted); line-height: 1.6; }
+.num { font-variant-numeric: tabular-nums lining-nums; }
+:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
+
+.top { padding-block: 22px; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.brand { border: 0; background: none; padding: 0; cursor: pointer; display: block; }
+.brand img { width: 104px; height: auto; display: block; mix-blend-mode: multiply; }
+.nav { display: flex; gap: 6px 28px; flex-wrap: wrap; justify-content: flex-end; }
+.nav button { border: 0; background: none; padding: 6px 0; cursor: pointer; font: 600 11.5px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-2); position: relative; }
+.nav button::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+.nav button:hover::after, .nav button[aria-current="page"]::after { transform: scaleX(1); }
+.nav button[aria-current="page"] { color: var(--ink); }
+
+main { padding-block: 24px 96px; }
+.hero { padding-block: clamp(40px, 9vw, 104px) clamp(36px, 6vw, 64px); display: grid; gap: 22px; }
+.title { font-size: clamp(40px, 7.5vw, 80px); line-height: 1.02; letter-spacing: -0.02em; }
+.title em { color: var(--accent); }
+.lead { font-size: clamp(16px, 1.9vw, 18px); color: var(--ink-2); max-width: 560px; line-height: 1.7; }
+.h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.01em; font-size: clamp(28px, 4vw, 40px); line-height: 1.1; }
+
+.btn { display: inline-flex; align-items: center; gap: 14px; padding: 17px 28px; border: 1px solid var(--ink); background: var(--ink); color: var(--white); font: 600 11.5px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; cursor: pointer; transition: background .3s var(--ease), border-color .3s var(--ease), color .3s var(--ease); }
+.btn:hover { background: var(--accent); border-color: var(--accent); }
+.btn .arr { transition: transform .4s var(--ease); }
+.btn:hover .arr { transform: translateX(4px); }
+.btn.ghost { background: transparent; color: var(--ink); }
+.btn.ghost:hover { background: var(--ink); color: var(--white); border-color: var(--ink); }
+.btn:disabled { opacity: .35; cursor: default; }
+.btn:disabled:hover { background: var(--ink); border-color: var(--ink); }
+.link { border: 0; background: none; padding: 4px 0; cursor: pointer; font: 600 11.5px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-2); border-bottom: 1px solid var(--line-2); }
+.link:hover { color: var(--accent); border-color: var(--accent); }
+.row { display: flex; gap: 14px 22px; flex-wrap: wrap; align-items: center; }
+
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.facts div { padding: 22px 20px 22px 0; display: grid; gap: 6px; }
+.facts div + div { border-left: 1px solid var(--line); padding-left: 22px; }
+.facts b { font: 400 34px/1 var(--serif); font-variant-numeric: lining-nums; }
+.facts b small { font: 400 15px var(--serif); color: var(--muted); }
+.facts span { font: 600 10.5px/1.4 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 520px) { .facts b { font-size: 26px; } .facts div + div { padding-left: 14px; } }
+.scale-legend { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: var(--ink-2); }
+.scale-legend b { font-family: var(--serif); font-weight: 400; color: var(--accent); margin-right: 6px; }
+.five { display: flex; flex-wrap: wrap; gap: 8px; }
+.five span { font: 400 15px/1 var(--serif); padding: 9px 14px; border: 1px solid var(--line-2); background: var(--panel); }
+
+.progress { position: sticky; top: 0; z-index: 10; background: var(--bg); padding-block: 14px 0; }
+.progress .meta { display: flex; justify-content: space-between; gap: 16px; font: 600 11px/1.4 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); padding-bottom: 12px; }
+.progress .meta b { color: var(--ink); font-weight: 600; }
+.track { height: 1px; background: var(--line); position: relative; }
+.track span { position: absolute; left: 0; top: -0.5px; height: 2px; background: var(--accent); transition: width .6s var(--ease); }
+.stage { min-height: min(62vh, 560px); display: grid; align-content: center; gap: 44px; padding-block: 48px 24px; }
+.stage.anim { animation: rise .55s var(--ease) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.qnum { font: 600 11px/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--accent); }
+.qtext { font: 400 clamp(26px, 4.6vw, 42px)/1.22 var(--serif); letter-spacing: -0.015em; color: var(--ink); max-width: 720px; margin-top: 18px; }
+.choices { border: 0; padding: 0; margin: 0; }
+.choices legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.opts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: relative; }
+.opts::before { content: ""; position: absolute; top: 28px; left: 10%; right: 10%; height: 1px; background: var(--line-2); }
+.opts input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.opts label { display: grid; justify-items: center; gap: 12px; cursor: pointer; text-align: center; padding: 0 2px; position: relative; }
+.opts .dot { width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--line-2); background: var(--bg); display: grid; place-items: center; font: 400 21px/1 var(--serif); color: var(--ink); transition: background .3s var(--ease), border-color .3s var(--ease), color .3s var(--ease), transform .3s var(--ease); }
+.opts .cap { font-size: 12px; line-height: 1.3; color: var(--muted); transition: color .3s var(--ease); }
+.opts label:hover .dot { border-color: var(--ink); transform: scale(1.04); }
+.opts input:checked + label .dot { background: var(--accent); border-color: var(--accent); color: var(--white); }
+.opts input:checked + label .cap { color: var(--ink); }
+.opts input:focus-visible + label .dot { outline: 1.5px solid var(--ink); outline-offset: 4px; }
+@media (max-width: 520px) { .opts .dot { width: 46px; height: 46px; font-size: 18px; } .opts::before { top: 23px; } .opts .cap { font-size: 10.5px; } }
+.qnav { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-top: 1px solid var(--line); padding-top: 20px; }
+.hint { font-size: 12px; color: var(--muted); }
+@media (max-width: 680px) { .hint { display: none; } }
+
+.res-head { padding-block: clamp(40px, 7vw, 80px) 40px; display: grid; gap: 20px; }
+.headline { font: 400 clamp(38px, 7vw, 76px)/1.02 var(--serif); letter-spacing: -0.02em; }
+.headline em { color: var(--accent); }
+.section { padding-block: 44px; border-top: 1px solid var(--line); display: grid; gap: 26px; }
+.lines { display: grid; }
+.ln { display: grid; grid-template-columns: minmax(8em, 13em) minmax(0, 1fr) 4.6em; gap: 20px; align-items: center; padding-block: 15px; border-bottom: 1px solid var(--line); }
+.ln:first-child { border-top: 1px solid var(--line); }
+.ln .nm { font-size: 15px; }
+.ln .nm small { display: block; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+.ln .bar { height: 2px; background: var(--line); position: relative; }
+.ln .bar span { position: absolute; left: 0; top: -1px; height: 4px; }
+.ln .v { text-align: right; font: 400 19px/1 var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+.ln .v small { font-family: var(--sans); font-size: 11px; color: var(--muted); }
+@media (max-width: 560px) { .ln { grid-template-columns: minmax(0, 1fr) 4.2em; } .ln .bar { grid-column: 1 / -1; grid-row: 2; } }
+.feature { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px 56px; padding-block: 44px; border-top: 1px solid var(--line); }
+@media (max-width: 760px) { .feature { grid-template-columns: 1fr; } }
+.feature .side h3 { font-size: clamp(34px, 5vw, 50px); line-height: 1.04; }
+.feature .side .sc { font: 600 11px/1.4 var(--sans); letter-spacing: .2em; text-transform: uppercase; margin-bottom: 14px; display: block; }
+.defs { margin: 0; display: grid; gap: 18px; }
+.defs dt { font: 600 10.5px/1.4 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.defs dd { margin: 0; font-size: 16px; color: var(--ink); }
+.quote { font: italic 400 clamp(22px, 3vw, 28px)/1.35 var(--serif); margin-top: 22px; }
+.step { background: var(--panel); border-left: 2px solid var(--gold); padding: 14px 18px; }
+details.more { border-top: 1px solid var(--line); }
+details.more summary { cursor: pointer; list-style: none; padding: 22px 0; font: 600 11.5px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--ink-2); display: flex; justify-content: space-between; }
+details.more summary::-webkit-details-marker { display: none; }
+details.more summary::after { content: "+"; font-size: 18px; line-height: .6; }
+details.more[open] summary::after { content: "–"; }
+.cols2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 56px; }
+@media (max-width: 860px) { .cols2 { grid-template-columns: 1fr; } }
+.field { display: grid; gap: 8px; }
+.field .q { font: 400 20px/1.3 var(--serif); color: var(--ink); }
+textarea { width: 100%; border: 0; border-bottom: 1px solid var(--line-2); background: transparent; color: var(--ink); font: 16px/1.6 var(--sans); padding: 10px 0; border-radius: 0; min-height: 76px; resize: vertical; }
+textarea:focus { outline: none; border-bottom-color: var(--accent); }
+.toast { min-height: 1.4em; font-size: 13px; color: var(--ink-2); }
+footer { padding-block: 32px 40px; }
+footer .wrap { border-top: 1px solid var(--line); padding-top: 24px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 12px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="top gutter">
+  <div class="wrap">
+    <button class="brand" id="home" aria-label="Présentation du test"><img alt="Laura Ballo Coaching" src="/assets/img/Laura-Ballo-black-low-res.webp"></button>
+    <nav class="nav" aria-label="Navigation">
+      <button id="nav-test">Le test</button>
+      <button id="nav-res">Mes résultats</button>
+    </nav>
+  </div>
+</header>
+<main class="gutter" id="app" aria-live="polite"></main>
+<footer class="gutter"><div class="wrap"><span>Laura Ballo Coaching · Mes drivers</span><span>Outil de réflexion conçu pour la formation, sans valeur de diagnostic.</span></div></footer>
+
+<script>
+(function () {
+  'use strict';
+  const NB = ' ';
+  // bar = couleur de la barre ; txt = couleur du texte (lisible sur fond crème)
+  const DRIVERS = [
+    { name: 'Sois parfait', bar: '#A83932', txt: '#A83932', msg: '« Tu aurais pu faire mieux. »', belief: 'Je ne vaux que si je ne fais pas d’erreur.', force: 'Rigueur, sens de la qualité, fiabilité.', cost: 'Procrastination, sur-préparation, difficulté à déléguer, insatisfaction chronique.', perm: '« J’ai le droit de me tromper. Je suis assez. »', step: 'Définissez le niveau « assez bien » d’une tâche avant de la commencer, puis livrez-la à ce niveau.' },
+    { name: 'Sois fort', bar: '#3D3128', txt: '#3D3128', msg: '« Ne pleure pas, sois courageux. »', belief: 'Montrer mes émotions, c’est être faible.', force: 'Sang-froid, solidité dans la crise, fiabilité.', cost: 'Isolement, émotions bloquées, épuisement silencieux.', perm: '« J’ai le droit de ressentir et de demander de l’aide. »', step: 'Demandez de l’aide pour une chose cette semaine, même petite.' },
+    { name: 'Fais plaisir', bar: '#AA564C', txt: '#AA564C', msg: '« Sois gentil, pense aux autres. »', belief: 'Je suis aimé(e) si je satisfais les autres.', force: 'Empathie, sens du service, esprit d’équipe.', cost: 'Difficulté à dire non, besoins oubliés, ressentiment.', perm: '« J’ai le droit de dire non et de me faire plaisir. »', step: 'Passez une demande par jour au thermomètre du non avant de répondre.' },
+    { name: 'Dépêche-toi', bar: '#C4A574', txt: '#8A6D3F', msg: '« Allez, plus vite ! »', belief: 'Le temps manque toujours ; ralentir est risqué.', force: 'Réactivité, sens des délais, énergie.', cost: 'Agitation, erreurs d’inattention, impatience, fatigue.', perm: '« Je peux prendre mon temps. »', step: 'Faites une tâche par jour lentement, en conscience, sans rien faire d’autre.' },
+    { name: 'Fais des efforts', bar: '#AFA098', txt: '#6C6059', msg: '« Rien ne s’obtient sans peine. »', belief: 'Ce qui est facile n’a pas de valeur.', force: 'Persévérance, ténacité, courage.', cost: 'Complexifier, s’épuiser à la tâche, ne pas savoir s’arrêter.', perm: '« Je peux réussir avec facilité et plaisir. »', step: 'Choisissez la version simple d’une tâche et terminez-la avant d’en commencer une autre.' }
+  ];
+  const ITEMS = [
+    ['Je relis plusieurs fois un document avant de l’envoyer, même quand l’enjeu est faible.', 'Une petite erreur peut me gâcher la journée.', 'J’ai du mal à considérer un travail comme terminé : il reste toujours quelque chose à améliorer.', 'J’ai besoin de tout maîtriser avant de me lancer.', 'Je remarque d’abord ce qui ne va pas, chez moi comme chez les autres.', 'Je préfère faire moi-même plutôt que déléguer et risquer un résultat moins bon.', 'Je donne beaucoup de détails et de précisions pour être sûr(e) d’être bien compris(e).', 'Une remarque négative m’atteint davantage qu’un compliment ne me fait plaisir.'],
+    ['Je garde mes émotions pour moi, surtout au travail.', 'Demander de l’aide me coûte : je préfère me débrouiller seul(e).', 'On me dit solide, et je fais tout pour le rester.', 'Je continue à travailler même quand je suis malade ou épuisé(e).', 'Montrer que je suis touché(e) me semble être une faiblesse.', 'Je minimise mes difficultés : « ça va, je gère ».', 'J’ai du mal à recevoir de l’aide ou de l’attention.', 'Dans une crise, je mets mes ressentis de côté pour tenir.'],
+    ['J’ai du mal à dire non, même quand je suis débordé(e).', 'J’anticipe les besoins des autres avant qu’ils les expriment.', 'Je me sens responsable de l’humeur des personnes autour de moi.', 'Je vérifie souvent que les autres sont satisfaits de moi.', 'Je m’excuse facilement, parfois sans raison.', 'J’ai besoin d’être apprécié(e) pour me sentir bien.', 'Je mets mes envies de côté pour ne pas décevoir.', 'Un conflit, même léger, me met mal à l’aise longtemps.'],
+    ['Je fais souvent plusieurs choses en même temps.', 'Attendre m’impatiente rapidement.', 'Je parle vite ou je termine les phrases des autres.', 'Je remets à plus tard, puis je fonce à la dernière minute.', 'Je me sens plus efficace quand le temps me presse.', 'Je regarde souvent l’heure ou mon téléphone.', 'Je pense déjà à la tâche suivante avant d’avoir fini celle en cours.', 'Prendre une vraie pause me donne l’impression de perdre du temps.'],
+    ['Je pense que ce qui a de la valeur doit se mériter par l’effort.', 'Quand c’est facile, je me méfie ou je trouve que cela compte moins.', 'Je commence beaucoup de choses et j’ai du mal à les terminer.', 'Je me sens plus légitime quand j’ai beaucoup travaillé.', 'J’ai tendance à compliquer ce qui pourrait être simple.', 'Je dis souvent « je vais essayer » plutôt que « je vais le faire ».', 'Je me sens coupable quand je réussis sans m’être donné(e) de mal.', 'Même fatigué(e), je persévère plutôt que de changer de méthode.']
+  ];
+  // Les drivers alternent, avec un décalage à chaque série de cinq
+  const ORDER = [];
+  for (let k = 0; k < 8; k++) for (let j = 0; j < 5; j++) { const d = (j + k) % 5; ORDER.push({ d, text: ITEMS[d][k] }); }
+  const COUNT = 40;
+  const SCALE = ['Pas du tout', 'Un peu', 'En partie', 'Beaucoup', 'Tout à fait'];
+  const REFLECT = ['Ce qui me surprend dans mes résultats', 'Le driver que je reconnais le plus chez moi', 'La situation où il s’active le plus', 'Le petit pas que je veux tester dès demain'];
+
+  const score = a => { const s = [0, 0, 0, 0, 0]; ORDER.forEach((it, i) => { s[it.d] += a[i + 1] || 0; }); return s; };
+  const topDrivers = s => { const idx = [0, 1, 2, 3, 4].sort((x, y) => s[y] - s[x]); const cut = s[idx[1]]; return idx.filter((i, r) => r < 2 || s[i] === cut); };
+  const intensity = v => v >= 30 ? 'Très présent' : v >= 24 ? 'Présent' : 'Discret';
+
+  // État (cet appareil uniquement)
+  const KEY = 'lb-drivers-v1';
+  const blank = () => ({ a: {}, idx: 0, done: false, refl: {} });
+  let S = blank();
+  try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(blank(), JSON.parse(raw)); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+  const answered = () => Object.keys(S.a).length;
+
+  const app = document.getElementById('app');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let view = S.done ? 'res' : answered() ? 'q' : 'intro';
+  let advTimer = null, keyHandler = null;
+  function go(v) { clearTimeout(advTimer); view = v; render(); window.scrollTo(0, 0); }
+  document.getElementById('home').onclick = () => go('intro');
+  document.getElementById('nav-test').onclick = () => go(S.done ? 'intro' : answered() ? 'q' : 'intro');
+  document.getElementById('nav-res').onclick = () => go(S.done ? 'res' : 'intro');
+  document.addEventListener('keydown', e => { if (keyHandler) keyHandler(e); });
+
+  function render() {
+    keyHandler = null;
+    const nt = document.getElementById('nav-test'), nr = document.getElementById('nav-res');
+    nt.removeAttribute('aria-current'); nr.removeAttribute('aria-current');
+    (view === 'res' ? nr : nt).setAttribute('aria-current', 'page');
+    nr.hidden = !S.done;
+    if (view === 'q') return renderQuestion();
+    if (view === 'res' && S.done) return renderResult();
+    return renderIntro();
+  }
+
+  function renderIntro() {
+    const n = answered();
+    app.innerHTML = `<div class="read">
+      <section class="hero">
+        <span class="eyebrow red">Avant la formation · Test</span>
+        <h1 class="title">Mes <em>drivers</em></h1>
+        <p class="lead">Repérez les messages intérieurs qui vous poussent à vous oublier, surtout quand la pression monte.</p>
+        <div class="five">${DRIVERS.map(d => `<span>${esc(d.name)}</span>`).join('')}</div>
+      </section>
+      <div class="facts"><div><b>40</b><span>Affirmations</span></div><div><b>10<small> min</small></b><span>Environ</span></div><div><b>5</b><span>Niveaux</span></div></div>
+      <div style="display:grid;gap:18px;padding-block:36px">
+        <p class="muted">Dans quelle mesure ces affirmations vous ressemblent-elles ? Répondez spontanément, sans trop réfléchir : il n’y a ni bonne ni mauvaise réponse.</p>
+        <div class="scale-legend">${SCALE.map((l, i) => `<span><b>${i + 1}</b>${esc(l)}</span>`).join('')}</div>
+        <p class="small">Une affirmation par écran. Le calcul est automatique et vos réponses restent sur cet appareil : personne d’autre ne les voit.</p>
+      </div>
+      <div class="row" style="justify-content:flex-end">
+        ${S.done ? `<button class="link" id="seeRes">Voir mes résultats</button>` : ''}
+        <button class="btn" id="start">${S.done ? 'Refaire le test' : n ? 'Reprendre · ' + n + NB + '/' + NB + COUNT : 'Commencer'} <span class="arr">→</span></button>
+      </div>
+    </div>`;
+    const sr = document.getElementById('seeRes'); if (sr) sr.onclick = () => go('res');
+    const st = document.getElementById('start');
+    st.onclick = () => {
+      if (S.done) { if (!st.dataset.ok) { st.dataset.ok = '1'; st.innerHTML = 'Confirmer : effacer mes réponses <span class="arr">→</span>'; return; } S.a = {}; S.done = false; S.idx = 0; }
+      else if (!n) S.idx = 0;
+      else S.idx = firstOpen();
+      save(); go('q');
+    };
+  }
+
+  function firstOpen() { for (let k = 1; k <= COUNT; k++) if (S.a[k] === undefined) return k - 1; return COUNT - 1; }
+
+  function renderQuestion(animate) {
+    let i = Math.max(0, Math.min(COUNT - 1, S.idx == null ? firstOpen() : S.idx));
+    S.idx = i;
+    const n = i + 1, val = S.a[n], done = answered(), isLast = n === COUNT, complete = done === COUNT;
+    app.innerHTML = `<div class="progress"><div class="read"><div class="meta"><span>Mes drivers</span><span><b class="num">${n}</b> / ${COUNT}</span></div><div class="track"><span style="width:${done / COUNT * 100}%"></span></div></div></div>
+      <div class="read">
+        <div class="stage ${animate === false ? '' : 'anim'}">
+          <div><span class="qnum">Affirmation ${n}</span><p class="qtext">${esc(ORDER[i].text)}</p></div>
+          <fieldset class="choices"><legend>${esc(ORDER[i].text)}</legend>
+            <div class="opts">${SCALE.map((l, k) => { const v = k + 1, id = `q${n}-${v}`; return `<input type="radio" name="q${n}" id="${id}" value="${v}" ${val === v ? 'checked' : ''}><label for="${id}"><span class="dot">${v}</span><span class="cap">${esc(l)}</span></label>`; }).join('')}</div>
+          </fieldset>
+        </div>
+        <div class="qnav">
+          <button class="link" id="prev">${i === 0 ? '← Présentation' : '← Précédente'}</button>
+          <span class="hint">Touches 1–5 pour répondre · ← pour revenir</span>
+          <span class="row">${!isLast ? `<button class="link" id="next" ${val === undefined ? 'disabled style="opacity:.35;cursor:default"' : ''}>Suivante →</button>` : ''}${isLast || complete ? `<button class="btn" id="finish" ${complete ? '' : 'disabled'}>Voir mes résultats <span class="arr">→</span></button>` : ''}</span>
+        </div>
+      </div>`;
+    const choose = v => {
+      S.a[n] = v; save();
+      app.querySelector('.track span').style.width = (answered() / COUNT * 100) + '%';
+      clearTimeout(advTimer);
+      if (!isLast) advTimer = setTimeout(() => { S.idx = i + 1; save(); renderQuestion(); }, 320);
+      else renderQuestion(false);
+    };
+    app.querySelectorAll('.opts input').forEach(inp => inp.addEventListener('change', () => choose(+inp.value)));
+    document.getElementById('prev').onclick = () => { clearTimeout(advTimer); if (i === 0) go('intro'); else { S.idx = i - 1; save(); renderQuestion(); } };
+    const nx = document.getElementById('next');
+    if (nx) nx.onclick = () => { if (S.a[n] === undefined) return; clearTimeout(advTimer); S.idx = i + 1; save(); renderQuestion(); };
+    const fin = document.getElementById('finish');
+    if (fin) fin.onclick = () => { if (answered() < COUNT) return; S.done = true; save(); go('res'); };
+    keyHandler = e => {
+      if (view !== 'q') return;
+      const v = parseInt(e.key, 10);
+      if (v >= 1 && v <= 5) { const el = document.getElementById(`q${n}-${v}`); if (el) { el.checked = true; choose(v); } }
+      else if (e.key === 'ArrowLeft') document.getElementById('prev').click();
+      else if (e.key === 'ArrowRight' && nx) nx.click();
+      else if (e.key === 'Enter' && fin && !fin.disabled) fin.click();
+    };
+  }
+
+  function ln(D, s) {
+    const pct = Math.max(0, Math.min(100, (s - 8) / 32 * 100));
+    return `<div class="ln"><span class="nm">${esc(D.name)}<small>${intensity(s)}</small></span><span class="bar"><span style="width:${pct}%;background:${D.bar}"></span></span><span class="v">${s}<small>${NB}/${NB}40</small></span></div>`;
+  }
+  function feature(i, s) {
+    const D = DRIVERS[i];
+    return `<article class="feature">
+      <div class="side"><span class="sc" style="color:${D.txt}">${s}${NB}/${NB}40 · ${intensity(s)}</span><h3>${esc(D.name)}</h3><p class="quote" style="color:${D.txt}">${esc(D.perm)}</p></div>
+      <dl class="defs">
+        <div><dt>Le message reçu</dt><dd>${esc(D.msg)}</dd></div>
+        <div><dt>Ce que je crois</dt><dd>${esc(D.belief)}</dd></div>
+        <div><dt>Ma force</dt><dd>${esc(D.force)}</dd></div>
+        <div><dt>Mon coût sous stress</dt><dd>${esc(D.cost)}</dd></div>
+        <div class="step"><dt>Un petit pas cette semaine</dt><dd>${esc(D.step)}</dd></div>
+      </dl>
+    </article>`;
+  }
+  function summary(s) {
+    const L = ['Mes drivers · résultats du ' + new Date().toLocaleDateString('fr-FR'), ''];
+    [0, 1, 2, 3, 4].sort((x, y) => s[y] - s[x]).forEach(i => L.push(DRIVERS[i].name + ' : ' + s[i] + '/40 (' + intensity(s[i]).toLowerCase() + ')'));
+    const r = REFLECT.map((q, k) => S.refl[k] ? '- ' + q + ' : ' + S.refl[k] : null).filter(Boolean);
+    if (r.length) { L.push('', 'Mes enseignements'); r.forEach(x => L.push(x)); }
+    return L.join('\n');
+  }
+
+  function renderResult() {
+    const s = score(S.a), top = topDrivers(s), order = [0, 1, 2, 3, 4].sort((x, y) => s[y] - s[x]);
+    app.innerHTML = `<div class="read">
+      <section class="res-head"><span class="eyebrow red">Résultats · Mes drivers</span>
+        <h1 class="headline">${top.map(i => esc(DRIVERS[i].name)).join(' <em>&amp;</em> ')}</h1>
+        <p class="lead">Vos principaux drivers : les messages intérieurs qui s’activent le plus chez vous sous pression.</p></section>
+      <section class="section"><div class="lines">${order.map(i => ln(DRIVERS[i], s[i])).join('')}</div></section>
+      ${top.map(i => feature(i, s[i])).join('')}
+      <details class="more"><summary>Les autres drivers</summary>${order.filter(i => !top.includes(i)).map(i => feature(i, s[i])).join('')}</details>
+      <section class="section">
+        <span class="eyebrow">Mes enseignements</span>
+        <p class="small">Vos notes restent sur cet appareil.</p>
+        <div class="cols2">${REFLECT.map((q, k) => `<div class="field"><label for="refl-${k}" class="q">${esc(q)}</label><textarea id="refl-${k}" data-i="${k}" placeholder="Quelques mots…"></textarea></div>`).join('')}</div>
+      </section>
+      <section class="section" style="gap:18px">
+        <div class="row" style="justify-content:space-between">
+          <div class="row"><button class="btn" id="copy">Copier mon résumé</button><button class="link" id="edit">Modifier mes réponses</button></div>
+          <button class="link" id="wipe">Effacer mes données</button>
+        </div>
+        <p class="toast" id="toast" role="status"></p>
+        <textarea id="fallback" readonly hidden style="min-height:150px"></textarea>
+      </section>
+      <p class="small" style="padding-top:12px;max-width:680px">Repères : 30 à 40, très présent ; 24 à 29, présent ; 8 à 23, discret. Les drivers ont été décrits par le psychologue Taibi Kahler (1975), dans le cadre de l’analyse transactionnelle. Chacun de nous les a tous, à des degrés différents, et ils s’activent surtout sous stress. Ce test est un outil de réflexion ; il ne constitue pas un diagnostic.</p>
+    </div>`;
+    app.querySelectorAll('textarea[data-i]').forEach(t => { t.value = S.refl[t.dataset.i] || ''; t.addEventListener('input', () => { S.refl[t.dataset.i] = t.value; save(); }); });
+    document.getElementById('edit').onclick = () => { S.idx = 0; save(); go('q'); };
+    document.getElementById('copy').onclick = () => {
+      const txt = summary(s), toast = document.getElementById('toast'), fb = document.getElementById('fallback');
+      const fallback = () => { fb.hidden = false; fb.value = txt; fb.focus(); fb.select(); toast.textContent = 'Copie automatique indisponible : sélectionnez le texte ci-dessous.'; };
+      try { navigator.clipboard.writeText(txt).then(() => { toast.textContent = 'Résumé copié.'; }, fallback); } catch (e) { fallback(); }
+    };
+    const wipe = document.getElementById('wipe');
+    wipe.onclick = () => { if (!wipe.dataset.ok) { wipe.dataset.ok = '1'; wipe.textContent = 'Confirmer l’effacement'; return; } S = blank(); save(); go('intro'); };
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
